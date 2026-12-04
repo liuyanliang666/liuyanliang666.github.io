@@ -7,7 +7,8 @@ const person: Person = {
   role: "Computer Science Student",
   avatar: "/images/avatar.jpg",
   email: "liuyanliang369@gmail.com",
-  location: "Asia/Shanghai", // IANA time zone identifier
+  location: "Shanghai, China",
+  timeZone: "Asia/Shanghai", // IANA time zone identifier
   languages: [], // optional: leave empty to hide the language tags
   locale: "en", // BCP 47 language tag for the HTML lang attribute
 };

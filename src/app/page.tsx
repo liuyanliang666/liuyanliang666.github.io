@@ -1,4 +1,4 @@
-import { RevealFx, Column, Badge, Row, Schema, Meta, Line } from "@once-ui-system/core";
+import { RevealFx, Column, Badge, Row, Schema, Meta } from "@once-ui-system/core";
 import { home, about, person, baseURL, heroQuotes } from "@/resources";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { QuoteTypewriter } from "@/components/QuoteTypewriter";
@@ -20,7 +20,7 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+    <Column maxWidth="m" gap="128" s={{ gap: "80" }} paddingY="12" horizontal="center">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -38,7 +38,7 @@ export default function Home() {
       <ScrollToHash />
 
       {/* Hero — reveals on load, one element after the next. */}
-      <Column fillWidth horizontal="center" gap="m" paddingBottom="xl">
+      <Column fillWidth horizontal="center" gap="m">
         {home.featured.display && (
           <Column maxWidth="s" horizontal="center" align="center">
             <RevealFx
@@ -72,18 +72,11 @@ export default function Home() {
 
       {about.studies.display && (
         <>
-          <Row fillWidth horizontal="center" paddingY="l">
-            <Line maxWidth={48} background="neutral-alpha-medium" />
-          </Row>
           <RevealOnScroll>
             <EducationSection />
           </RevealOnScroll>
         </>
       )}
-
-      <Row fillWidth horizontal="center" paddingY="l">
-        <Line maxWidth={48} background="neutral-alpha-medium" />
-      </Row>
 
       <RevealOnScroll>
         <ProjectsSection />
@@ -91,9 +84,6 @@ export default function Home() {
 
       {about.publications.display && (
         <>
-          <Row fillWidth horizontal="center" paddingY="l">
-            <Line maxWidth={48} background="neutral-alpha-medium" />
-          </Row>
           <RevealOnScroll>
             <PublicationsSection />
           </RevealOnScroll>

@@ -9,7 +9,7 @@ export function PublicationsSection() {
       <Heading as="h2" variant="display-strong-s">
         {publications.title}
       </Heading>
-      <Column fillWidth gap="xl" paddingX="l">
+      <Column fillWidth gap="xl">
         {publications.items.map((publication, index) => (
           <Column key={`${publication.title}-${index}`} fillWidth gap="4">
             <Row fillWidth horizontal="between" vertical="end" gap="16" marginBottom="4">

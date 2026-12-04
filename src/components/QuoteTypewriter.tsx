@@ -24,11 +24,11 @@ const REDUCED_MOTION_HOLD_MS = 4200;
 // Long quotes are allowed to wrap up to this many lines instead of shrinking
 // down to fit on one.
 const MAX_LINES = 2;
-// The reserved height is one line taller than MAX_LINES: as a quote types out
-// character by character, text-wrap:balance can rebalance a partial line into
-// one more line than the finished quote ultimately needs before settling back
-// down — this buffer absorbs that transient so the sections below never shift.
-const RESERVED_LINES = MAX_LINES + 1;
+// Untyped characters stay in the DOM (only hidden), so the finished quote is
+// always what gets laid out and wrapped — lines can't rebalance mid-typing.
+// Reserving exactly MAX_LINES is therefore enough to keep everything below
+// from shifting; an extra buffer line would only be empty space under the hero.
+const RESERVED_LINES = MAX_LINES;
 const LINE_HEIGHT_EM = 1.1;
 const MIN_FONT_SIZE_PX = 16;
 const MIN_AUTHOR_FONT_SIZE_PX = 17;
@@ -238,7 +238,7 @@ export function QuoteTypewriter({ quotes }: QuoteTypewriterProps) {
         </RevealFx>
       </Column>
       <Column ref={authorWrapRef} maxWidth="m" horizontal="end" align="right" paddingRight="8">
-        <RevealFx translateY="8" delay={0.2} fillWidth horizontal="end" paddingBottom="32">
+        <RevealFx translateY="8" delay={0.2} fillWidth horizontal="end">
           <Text
             onBackground="neutral-weak"
             variant="heading-default-xl"

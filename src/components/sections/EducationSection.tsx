@@ -9,7 +9,7 @@ export function EducationSection() {
       <Heading as="h2" variant="display-strong-s">
         {studies.title}
       </Heading>
-      <Column fillWidth gap="l" paddingX="l">
+      <Column fillWidth gap="l">
         {studies.institutions.map((institution, index) => (
           <Row key={`${institution.name}-${index}`} fillWidth gap="16" vertical="center">
             {institution.logo && <Avatar src={institution.logo} size="l" />}
