@@ -106,10 +106,11 @@ const about: About = {
     description: (
       <>
         Hi there 👋 — I'm Yanliang Liu, an undergraduate at the School of Computer Science and
-        Technology, East China Normal University. My main research interest is reinforcement
-        learning. Imitation can only take a model as far as what it was shown; learning from
-        outcomes is what lets it go further, and I think that's where the next real progress will
-        come from. Away from the desk I'm usually on a court or a pitch — football, basketball,
+        Technology, East China Normal University. I work on embodied intelligence and reinforcement
+        learning. Imitation can only take a model as far as what it was shown, and nowhere is that
+        clearer than in the physical world: no dataset covers every surface a robot will touch or
+        every way a grasp can slip. A body has to learn from its own outcomes, and I think that's
+        where the next real progress will come from. Away from the desk I'm usually on a court or a pitch — football, basketball,
         table tennis. Same appeal, really: you only get good by playing, losing, and adjusting.
       </>
     ),
