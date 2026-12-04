@@ -74,10 +74,11 @@
   scroll-margin-top: 6rem;
 }
 
-/* Muted stone and charcoal soften the light theme's brightness and contrast. */
+/* Plain white page; body text stays a soft charcoal rather than pure black
+   so the serif doesn't glare against the white. */
 [data-theme="light"] {
-  --page-background: #e8e6e1;
-  --neutral-on-background-strong: #343630;
+  --page-background: #ffffff;
+  --neutral-on-background-strong: #2a2a2a;
 }
 
 /* A classic serif for body copy and headings instead of a grotesque sans,
