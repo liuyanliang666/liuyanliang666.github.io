@@ -19,6 +19,8 @@ export type Person = {
   name: string;
   /** Role or job title */
   role: string;
+  /** Short lines under the name in the sidebar, one per line */
+  tagline?: string[];
   /** Path to avatar image */
   avatar: string;
   /** Email address */
@@ -86,16 +88,6 @@ export interface Home extends BasePageConfig {
    * The image needs to be put inside `/public/images/` directory
    */
   image: `/images/${string}` | string;
-  /** The headline of the home page */
-  headline: React.ReactNode;
-  /** Featured badge, which appears above the headline */
-  featured: {
-    display: boolean;
-    title: React.ReactNode;
-    href: string;
-  };
-  /** The sub text which appears below the headline */
-  subline: React.ReactNode;
 }
 
 /**
@@ -123,6 +115,12 @@ export interface About extends BasePageConfig {
     title: string;
     /** Description of the introduction section */
     description: React.ReactNode;
+    /** Optional highlighted note under the introduction, e.g. "Open to collaborations" */
+    callout?: {
+      /** Lead-in shown in bold accent color */
+      title: string;
+      content: React.ReactNode;
+    };
   };
   /** Work experience section */
   work: {
@@ -136,8 +134,12 @@ export interface About extends BasePageConfig {
       company: string;
       /** Timeframe of employment */
       timeframe: string;
-      /** Role or job title */
-      role: string;
+      /** Role or job title; may contain links, e.g. to an advisor's page */
+      role: React.ReactNode;
+      /** Path to the organization's logo image */
+      logo?: string;
+      /** Organization or lab website; makes the name a link */
+      link?: string;
       /** Achievements at the company */
       achievements: React.ReactNode[];
       /** Images related to the experience */
@@ -204,6 +206,20 @@ export interface About extends BasePageConfig {
         /** Optional icon name from src/resources/icons.ts */
         icon?: string;
       }>;
+    }>;
+  };
+  /** Awards section */
+  awards: {
+    /** Whether to display the awards section */
+    display: boolean;
+    /** Title for the awards section */
+    title: string;
+    /** List of awards, newest first */
+    items: Array<{
+      /** What the award is; may contain links */
+      title: React.ReactNode;
+      /** Year or date, shown on the right */
+      year?: string;
     }>;
   };
   /** Technical skills section */

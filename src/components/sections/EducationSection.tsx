@@ -1,32 +1,29 @@
-import { Avatar, Column, Heading, Row, Text } from "@once-ui-system/core";
 import { about } from "@/resources";
+import { EmptyNote, Section } from "./Section";
 
 export function EducationSection() {
   const { studies } = about;
 
   return (
-    <Column id="education" fillWidth gap="l">
-      <Heading as="h2" variant="display-strong-s">
-        {studies.title}
-      </Heading>
-      <Column fillWidth gap="l">
-        {studies.institutions.map((institution, index) => (
-          <Row key={`${institution.name}-${index}`} fillWidth gap="16" vertical="center">
-            {institution.logo && <Avatar src={institution.logo} size="l" />}
-            <Column fillWidth gap="4">
-              <Row fillWidth horizontal="between" vertical="end">
-                <Text variant="heading-strong-l">{institution.name}</Text>
-                <Text variant="heading-default-xs" onBackground="neutral-weak">
-                  {institution.timeframe}
-                </Text>
-              </Row>
-              <Text variant="heading-default-xs" onBackground="neutral-weak">
-                {institution.description}
-              </Text>
-            </Column>
-          </Row>
-        ))}
-      </Column>
-    </Column>
+    <Section id="education" title={studies.title}>
+      {studies.institutions.length === 0 ? (
+        <EmptyNote />
+      ) : (
+        <div className="exp-list">
+          {studies.institutions.map((institution, index) => (
+            <div className="exp-item" key={institution.name + "-" + index}>
+              {institution.logo && (
+                <img className="exp-logo" src={institution.logo} alt="" width={48} height={48} />
+              )}
+              <div className="exp-content">
+                <h3 className="exp-title">{institution.name}</h3>
+                <p className="exp-period">{institution.timeframe}</p>
+                <p className="exp-detail">{institution.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </Section>
   );
 }

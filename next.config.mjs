@@ -18,6 +18,9 @@ const nextConfig = {
   // GitHub Pages serves /about as /about/index.html, so emit trailing slashes.
   trailingSlash: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  // Hide the "N" dev-tools button that next dev draws in the corner. Compile
+  // and runtime errors still show. (It never appears in the exported site.)
+  devIndicators: false,
   transpilePackages: ["next-mdx-remote"],
   images: {
     // next/image optimization needs a server; serve the originals instead.
@@ -29,10 +32,6 @@ const nextConfig = {
         pathname: "**",
       },
     ],
-  },
-  sassOptions: {
-    compiler: "modern",
-    silenceDeprecations: ["legacy-js-api"],
   },
 };
 

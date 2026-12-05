@@ -1,14 +1,12 @@
-import { Column, Heading } from "@once-ui-system/core";
-import { work } from "@/resources";
 import { Projects } from "@/components/work/Projects";
+import { work } from "@/resources";
+import { getProjects } from "@/utils/utils";
+import { EmptyNote, Section } from "./Section";
 
 export function ProjectsSection() {
   return (
-    <Column id="projects" fillWidth gap="l">
-      <Heading as="h2" variant="display-strong-s">
-        {work.label}
-      </Heading>
-      <Projects />
-    </Column>
+    <Section id="projects" title={work.label}>
+      {getProjects().length === 0 ? <EmptyNote /> : <Projects />}
+    </Section>
   );
 }

@@ -1,3 +1,4 @@
+import { EmailLink } from "@/components/EmailLink";
 import { About, Home, Person, Social, Work } from "@/types";
 
 const person: Person = {
@@ -5,8 +6,9 @@ const person: Person = {
   lastName: "Liu",
   name: `Yanliang Liu`,
   role: "Computer Science Student",
+  tagline: ["Computer Science Undergraduate", "East China Normal University"],
   avatar: "/images/avatar.jpg",
-  email: "liuyanliang369@gmail.com",
+  email: "10245102496@stu.ecnu.edu.cn",
   location: "Shanghai, China",
   timeZone: "Asia/Shanghai", // IANA time zone identifier
   languages: [], // optional: leave empty to hide the language tags
@@ -37,56 +39,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Open-source projects and research by ${person.name}`,
-  headline: <>Building what I want to understand.</>,
-  featured: {
-    display: false,
-    title: <>Featured work</>,
-    href: "/work",
-  },
-  subline: (
-    <>
-      Hi, I'm Yanliang Liu. I'm an undergraduate at East China Normal University's School of
-      Computer Science and Technology, building things, running experiments, and seeing where
-      interesting ideas lead.
-    </>
-  ),
 };
-
-// Cycled in the hero as a typewriter, in place of the static headline/subline above.
-const heroQuotes: Array<{ text: string; author: string }> = [
-  {
-    text: "To predict the next token well, you have to understand the underlying reality that generated it.",
-    author: "Ilya Sutskever",
-  },
-  {
-    text: "The bitter lesson is that general methods that leverage computation are ultimately the most effective.",
-    author: "Rich Sutton",
-  },
-  {
-    text: "First solve intelligence, then use that to solve everything else.",
-    author: "Demis Hassabis",
-  },
-  {
-    text: "The world is its own best model.",
-    author: "Rodney Brooks",
-  },
-  {
-    text: "These systems do not just predict the next word; they build internal representations of the world.",
-    author: "Geoffrey Hinton",
-  },
-  {
-    text: "Gradient descent can write code better than you.",
-    author: "Andrej Karpathy",
-  },
-  {
-    text: "Text is a low-dimensional projection of the real world.",
-    author: "Ilya Sutskever",
-  },
-  {
-    text: "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
-    author: "Alan Turing",
-  },
-];
 
 const about: About = {
   path: "/about",
@@ -114,17 +67,36 @@ const about: About = {
         table tennis. Same appeal, really: you only get good by playing, losing, and adjusting.
       </>
     ),
+    callout: {
+      title: "Open to collaborations:",
+      content: (
+        <>
+          I'm always interested in potential research collaborations. Feel free to reach out via{" "}
+          <EmailLink email={person.email}>email</EmailLink>.
+        </>
+      ),
+    },
   },
   work: {
-    display: false, // flip to true once you fill in internships or research positions
+    display: true,
     title: "Experience",
     experiences: [
+      // Newest first. logo (a file under public/) and link are optional;
+      // achievements takes one bullet per entry and can stay empty.
       {
-        company: "Lab or company name",
-        timeframe: "2026 - Present",
-        role: "Your role",
-        achievements: [<>What you did there, one bullet per line.</>],
-        images: [],
+        company: "Digital Media & Computer Vision Lab (DMCV)",
+        link: "https://dmcv.sjtu.edu.cn/",
+        timeframe: "Oct 2025 - Present",
+        role: (
+          <>
+            Undergraduate Research Assistant, advised by{" "}
+            <a href="https://tanxincs.github.io/" target="_blank" rel="noopener noreferrer">
+              Prof. Xin Tan
+            </a> (ECNU)
+          </>
+        ),
+        logo: "/images/brand/dmcv.png",
+        achievements: [],
       },
     ],
   },
@@ -141,26 +113,34 @@ const about: About = {
     ],
   },
   publications: {
-    display: true, // set to false to hide this section
+    display: true, // shows "Coming soon." until items has entries
     title: "Publications",
     items: [
       // Newest first. Wrap your own name in <strong> so it stands out in the author list.
-      {
-        title: "Paper title goes here",
-        authors: (
-          <>
-            First Author, <strong>Your Name</strong>, Last Author
-          </>
-        ),
-        venue: "Conference or journal name",
-        year: "2026",
-        status: "Under review", // omit this field once it's accepted
-        description: <>One sentence on what the paper does and why it matters.</>,
-        links: [
-          { label: "arXiv", href: "https://arxiv.org/abs/0000.00000", icon: "document" },
-          { label: "Code", href: "https://github.com/", icon: "github" },
-        ],
-      },
+      // {
+      //   title: "Paper title goes here",
+      //   authors: (
+      //     <>
+      //       First Author, <strong>Your Name</strong>, Last Author
+      //     </>
+      //   ),
+      //   venue: "Conference or journal name",
+      //   year: "2026",
+      //   status: "Under review", // omit this field once it's accepted
+      //   description: <>One sentence on what the paper does and why it matters.</>,
+      //   links: [
+      //     { label: "arXiv", href: "https://arxiv.org/abs/0000.00000", icon: "document" },
+      //     { label: "Code", href: "https://github.com/", icon: "github" },
+      //   ],
+      // },
+    ],
+  },
+  awards: {
+    display: true, // shows "Coming soon." until items has entries
+    title: "Awards",
+    items: [
+      // Newest first, e.g.:
+      // { title: <>Competition name: First Prize</>, year: "2026" },
     ],
   },
   technical: {
@@ -186,4 +166,4 @@ const work: Work = {
   // All projects are listed on the /home and /work routes
 };
 
-export { person, social, home, about, work, heroQuotes };
+export { person, social, home, about, work };

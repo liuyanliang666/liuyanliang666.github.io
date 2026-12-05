@@ -1,137 +1,107 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPosts } from "@/utils/utils";
-import {
-  Meta,
-  Schema,
-  AvatarGroup,
-  Button,
-  Column,
-  Flex,
-  Heading,
-  Media,
-  Text,
-  SmartLink,
-  Row,
-  Avatar,
-  Line,
-} from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
-import { formatDate } from "@/utils/formatDate";
-import { ScrollToHash, CustomMDX } from "@/components";
-import { Metadata } from "next";
-import { Projects } from "@/components/work/Projects";
+import { FaGithub } from "react-icons/fa6";
+import { HiArrowLeft, HiArrowTopRightOnSquare } from "react-icons/hi2";
 
-export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+import { CustomMDX, Footer, Projects } from "@/components";
+import { baseURL, home, person } from "@/resources";
+import { formatDate } from "@/utils/formatDate";
+import { getProjects } from "@/utils/utils";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return getProjects().map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
-
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  let post = posts.find((post) => post.slug === slugPath);
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getProjects().find((item) => item.slug === slug);
   if (!post) return {};
 
-  return Meta.generate({
+  const path = "/work/" + slug + "/";
+  return {
     title: post.metadata.title,
     description: post.metadata.summary,
-    baseURL: baseURL,
-    image: post.metadata.image || "/images/og/home.jpg",
-    path: `${work.path}/${post.slug}`,
-  });
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      url: path,
+      title: post.metadata.title,
+      description: post.metadata.summary,
+      publishedTime: post.metadata.publishedAt,
+      images: [post.metadata.image || post.metadata.images[0] || home.image],
+    },
+  };
 }
 
-export default async function Project({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const projects = getProjects();
+  const post = projects.find((item) => item.slug === slug);
+  if (!post) notFound();
 
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
+  const { title, summary, publishedAt, images, link } = post.metadata;
+  const cover = images[0];
+  const onGitHub = Boolean(link && link.includes("github.com"));
+  const hasOthers = projects.some((item) => item.slug !== slug);
 
-  if (!post) {
-    notFound();
-  }
-
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: summary,
+    datePublished: publishedAt,
+    url: baseURL + "/work/" + slug + "/",
+    image: cover ? baseURL + cover : undefined,
+    author: { "@type": "Person", name: person.name, url: baseURL },
+  };
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${work.path}/${post.slug}`}
-        title={post.metadata.title}
-        description={post.metadata.summary}
-        datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={
-          post.metadata.image || "/images/og/home.jpg"
-        }
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
-      <Column maxWidth="s" gap="16" horizontal="center" align="center">
-        <SmartLink href="/work">
-          <Text variant="label-strong-m">Projects</Text>
-        </SmartLink>
-        <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-          {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-        </Text>
-        <Heading variant="display-strong-m">{post.metadata.title}</Heading>
-      </Column>
-      <Row marginBottom="32" horizontal="center">
-        <Row gap="16" vertical="center">
-          {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="s" />}
-          <Text variant="label-default-m" onBackground="brand-weak">
-            {post.metadata.team?.map((member, idx) => (
-              <span key={idx}>
-                {idx > 0 && (
-                  <Text as="span" onBackground="neutral-weak">
-                    ,{" "}
-                  </Text>
-                )}
-                <SmartLink href={member.linkedIn}>{member.name}</SmartLink>
-              </span>
-            ))}
-          </Text>
-        </Row>
-      </Row>
-      {post.metadata.images.length > 0 && (
-        <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
-      )}
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
-        <CustomMDX source={post.content} />
-      </Column>
-      <Column fillWidth gap="40" horizontal="center" marginTop="40">
-        <Line maxWidth="40" />
-        <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-          Related projects
-        </Heading>
-        <Projects exclude={[post.slug]} range={[2]} />
-      </Column>
-      <ScrollToHash />
-    </Column>
+    <>
+      <main className="article-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        {/* A plain anchor, not next/link: a full load lets the browser land on
+            the #projects section itself. */}
+        <a className="back-link" href="/#projects">
+          <HiArrowLeft aria-hidden /> All projects
+        </a>
+
+        <header className="article-header">
+          {publishedAt && (
+            <p className="article-date">
+              <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+            </p>
+          )}
+          <h1 className="article-title">{title}</h1>
+          {summary && <p className="article-summary">{summary}</p>}
+          {link && (
+            <a className="chip" href={link} target="_blank" rel="noopener noreferrer">
+              {onGitHub ? <FaGithub aria-hidden /> : <HiArrowTopRightOnSquare aria-hidden />}
+              {onGitHub ? "View on GitHub" : "Visit project"}
+            </a>
+          )}
+        </header>
+
+        {cover && <img className="article-cover" src={cover} alt="" />}
+
+        <article className="prose">
+          <CustomMDX source={post.content} />
+        </article>
+
+        {hasOthers && (
+          <section className="related" aria-labelledby="related-title">
+            <h2 className="section-title" id="related-title">
+              More projects
+            </h2>
+            <Projects exclude={[slug]} />
+          </section>
+        )}
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -1,10 +1,8 @@
-export { Header } from "@/components/Header";
-export { CursorSpotlight } from "@/components/CursorSpotlight";
+export { TopNav } from "@/components/TopNav";
+export { ThemeToggle } from "@/components/ThemeToggle";
+export { Sidebar } from "@/components/Sidebar";
+export { SideNav } from "@/components/SideNav";
 export { Footer } from "@/components/Footer";
 export { ProjectCard } from "@/components/ProjectCard";
-export { HeadingLink } from "@/components/HeadingLink";
-export { RouteGuard } from "@/components/RouteGuard";
-export { Providers } from "@/components/Providers";
-export { ScrollToHash } from "@/components/ScrollToHash";
-export { ThemeToggle } from "@/components/ThemeToggle";
+export { Projects } from "@/components/work/Projects";
 export { CustomMDX } from "@/components/mdx";

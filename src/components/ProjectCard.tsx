@@ -1,69 +1,39 @@
-"use client";
-
-import { AvatarGroup, Card, Column, Flex, Heading, Icon, Media, Tag, Text } from "@once-ui-system/core";
-import styles from "./ProjectCard.module.scss";
+import Link from "next/link";
+import { FaGithub } from "react-icons/fa6";
+import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 
 interface ProjectCardProps {
-  priority?: boolean;
-  images: string[];
+  slug: string;
   title: string;
-  description: string;
-  tag?: string;
-  avatars: { src: string }[];
-  link: string;
+  summary?: string;
+  /** External link from the project's frontmatter, usually its repository */
+  link?: string;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({
-  priority,
-  images = [],
-  title,
-  description,
-  tag,
-  avatars,
-  link,
-}) => {
+/** The card opens the project page; the chip goes straight to the repository. */
+export function ProjectCard({ slug, title, summary, link }: ProjectCardProps) {
+  const onGitHub = Boolean(link && link.includes("github.com"));
+
   return (
-    <Card
-      radius="l"
-      direction="column"
-      fillWidth
-      border="neutral-alpha-medium"
-      className={styles.card}
-      href={link || undefined}
-    >
-      {images[0] && (
-        <Media
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 50vw"
-          aspectRatio="16 / 9"
-          alt={title}
-          src={images[0]}
-          className={styles.media}
-        />
-      )}
-      <Column fillWidth gap="8" padding="20">
-        <Flex fillWidth horizontal="between" vertical="start" gap="12">
-          {title && (
-            <Flex gap="8" vertical="center">
-              <Heading as="h3" wrap="balance" variant="heading-strong-m">
-                {title}
-              </Heading>
-              {link && <Icon name="arrowUpRightFromSquare" size="xs" onBackground="neutral-weak" />}
-            </Flex>
-          )}
-          {tag && (
-            <Tag size="s" variant="neutral">
-              {tag}
-            </Tag>
-          )}
-        </Flex>
-        {description?.trim() && (
-          <Text variant="body-default-s" onBackground="neutral-weak">
-            {description}
-          </Text>
+    <article className="project-card">
+      <div className="project-head">
+        <h3 className="project-name">
+          <Link href={"/work/" + slug}>{title}</Link>
+        </h3>
+        {link && (
+          <a
+            className="chip"
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={onGitHub ? "GitHub repository" : "Project link"}
+            aria-label={title + (onGitHub ? " on GitHub" : " project link")}
+          >
+            {onGitHub ? <FaGithub aria-hidden /> : <HiArrowTopRightOnSquare aria-hidden />}
+          </a>
         )}
-        {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="s" reverse />}
-      </Column>
-    </Card>
+      </div>
+      {summary?.trim() && <p className="project-desc">{summary}</p>}
+    </article>
   );
-};
+}

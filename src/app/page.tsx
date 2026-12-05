@@ -1,94 +1,62 @@
-import { RevealFx, Column, Badge, Row, Schema, Meta } from "@once-ui-system/core";
-import { home, about, person, baseURL, heroQuotes } from "@/resources";
-import { RevealOnScroll } from "@/components/RevealOnScroll";
-import { QuoteTypewriter } from "@/components/QuoteTypewriter";
+import type { Metadata } from "next";
+
+import { Footer, Sidebar } from "@/components";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { AwardsSection } from "@/components/sections/AwardsSection";
 import { EducationSection } from "@/components/sections/EducationSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { PublicationsSection } from "@/components/sections/PublicationsSection";
-import { ScrollToHash } from "@/components/ScrollToHash";
+import { SkillsSection } from "@/components/sections/SkillsSection";
+import { about, baseURL, person, social, work } from "@/resources";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
+  // In page order. The sidebar nav is built from this list, so a section
+  // switched off in content.tsx drops out of both. A section that is on but
+  // has no entries yet still shows, with a "Coming soon." line.
+  const sections = [
+    { id: "about", label: about.label, show: about.intro.display },
+    { id: "education", label: about.studies.title, show: about.studies.display },
+    { id: "experience", label: about.work.title, show: about.work.display },
+    { id: "projects", label: work.label, show: true },
+    { id: "publications", label: about.publications.title, show: about.publications.display },
+    { id: "awards", label: about.awards.title, show: about.awards.display },
+    { id: "skills", label: about.technical.title, show: about.technical.display },
+  ].filter((section) => section.show);
+  const shown = new Set(sections.map((section) => section.id));
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: person.name,
+    url: baseURL,
+    image: baseURL + person.avatar,
+    jobTitle: person.role,
+    email: person.email,
+    sameAs: social.map((item) => item.link).filter((link) => link.startsWith("http")),
+  };
+
   return (
-    <Column maxWidth="m" gap="128" s={{ gap: "80" }} paddingY="12" horizontal="center">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={"/images/og/home.jpg"}
-        author={{
-          name: person.name,
-          url: baseURL,
-          image: `${baseURL}${person.avatar}`,
-        }}
+    <div className="home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      {/* Lets /#projects-style links from the project pages land on the right section. */}
-      <ScrollToHash />
-
-      {/* Hero — reveals on load, one element after the next. */}
-      <Column fillWidth horizontal="center" gap="m">
-        {home.featured.display && (
-          <Column maxWidth="s" horizontal="center" align="center">
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="32"
-              paddingLeft="12"
-            >
-              <Badge
-                background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          </Column>
-        )}
-        <QuoteTypewriter quotes={heroQuotes} />
-      </Column>
-
-      {/* Sections below the fold reveal as they scroll into view. */}
-      <RevealOnScroll>
-        <AboutSection />
-      </RevealOnScroll>
-
-      {about.studies.display && (
-        <>
-          <RevealOnScroll>
-            <EducationSection />
-          </RevealOnScroll>
-        </>
-      )}
-
-      <RevealOnScroll>
-        <ProjectsSection />
-      </RevealOnScroll>
-
-      {about.publications.display && (
-        <>
-          <RevealOnScroll>
-            <PublicationsSection />
-          </RevealOnScroll>
-        </>
-      )}
-    </Column>
+      <Sidebar sections={sections.map(({ id, label }) => ({ id, label }))} />
+      <main className="content">
+        {shown.has("about") && <AboutSection />}
+        {shown.has("education") && <EducationSection />}
+        {shown.has("experience") && <ExperienceSection />}
+        {shown.has("projects") && <ProjectsSection />}
+        {shown.has("publications") && <PublicationsSection />}
+        {shown.has("awards") && <AwardsSection />}
+        {shown.has("skills") && <SkillsSection />}
+      </main>
+      <Footer besideSidebar />
+    </div>
   );
 }

@@ -72,3 +72,10 @@ export function getPosts(customPath = ["", "", "", ""]) {
   const postsDir = path.join(process.cwd(), ...customPath);
   return getMDXData(postsDir);
 }
+
+/** Every project page under src/app/work/projects, newest first. */
+export function getProjects() {
+  return getPosts(["src", "app", "work", "projects"]).sort(
+    (a, b) => new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
+  );
+}
