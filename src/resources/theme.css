@@ -257,7 +257,7 @@ h4 {
 .site-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -266,7 +266,7 @@ h4 {
 .site-tagline {
   margin: 14px 0 0;
   font-family: var(--font-ui);
-  font-size: 15.5px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--secondary);
 }
@@ -282,7 +282,7 @@ h4 {
   gap: 5px;
   margin: 8px 0 0;
   font-family: var(--font-ui);
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--secondary);
 }
 
@@ -363,7 +363,7 @@ h4 {
 .side-nav a {
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 15.5px;
+  font-size: 17px;
   color: var(--secondary);
   transition:
     color 0.2s ease,
