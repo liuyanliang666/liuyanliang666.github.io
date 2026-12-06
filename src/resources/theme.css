@@ -31,7 +31,9 @@
 
   --nav-height: 60px;
   --sidebar-width: 320px;
-  --page-width: 1120px;
+  /* Space between the sidebar column and the reading column. */
+  --content-gap: 120px;
+  --page-width: 1180px;
 
   color-scheme: light;
 }
@@ -198,6 +200,48 @@ h4 {
   z-index: 100;
 }
 
+/*
+ * The sidebar only scrolls on short windows. Swap the OS scrollbar for a thin
+ * rounded line that stays faint until the pointer is over the sidebar.
+ */
+.sidebar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  margin: 12px 0;
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  /* The transparent border insets a 4px pill inside the 10px gutter. */
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+  background-color: color-mix(in srgb, var(--secondary) 18%, transparent);
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent);
+}
+
+/* Firefox has no ::-webkit-scrollbar; the standard properties get close. */
+@supports not selector(::-webkit-scrollbar) {
+  .sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--secondary) 18%, transparent) transparent;
+  }
+
+  .sidebar:hover {
+    scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent;
+  }
+}
+
 .avatar {
   display: block;
   width: 200px;
@@ -339,7 +383,7 @@ h4 {
 .content {
   min-width: 0;
   margin-left: var(--sidebar-width);
-  padding: 112px 40px 56px 60px;
+  padding: 112px 40px 56px var(--content-gap);
 }
 
 /* ---------- Sections ---------- */
@@ -949,7 +993,7 @@ h4 {
 .site-footer.beside-sidebar {
   max-width: none;
   margin-left: var(--sidebar-width);
-  padding: 0 40px 40px 60px;
+  padding: 0 40px 40px var(--content-gap);
 }
 
 .site-footer p {
