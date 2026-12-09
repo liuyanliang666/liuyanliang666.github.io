@@ -1,44 +1,38 @@
 import { EmailLink } from "@/components/EmailLink";
-import { About, Home, Person, Social, Work } from "@/types";
+import type { About, Home, Person, Social, Work } from "@/types";
 
 const person: Person = {
-  firstName: "Yanliang",
-  lastName: "Liu",
-  name: `Yanliang Liu`,
+  name: "Yanliang Liu",
   role: "Computer Science Student",
   tagline: ["Computer Science Undergraduate", "East China Normal University"],
   avatar: "/images/avatar.jpg",
   email: "10245102496@stu.ecnu.edu.cn",
   location: "Shanghai, China",
-  timeZone: "Asia/Shanghai", // IANA time zone identifier
-  languages: [], // optional: leave empty to hide the language tags
   locale: "en", // BCP 47 language tag for the HTML lang attribute
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /src/resources/icons.ts
-  // Set essential: true for links you want to show on the about page
+  // Shown as icons in the sidebar; icon names come from src/resources/icons.ts.
   {
     name: "GitHub",
     icon: "github",
     link: "https://github.com/liuyanliang666",
-    essential: true,
   },
   {
     name: "Email",
     icon: "email",
     link: `mailto:${person.email}`,
-    essential: true,
   },
 ];
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  // The link-preview image; regenerate with scripts/make-og-image.py.
+  image: "/images/og/site.jpg",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Open-source projects and research by ${person.name}`,
+  title: person.name,
+  description:
+    "Computer science undergraduate at East China Normal University, working on embodied intelligence and reinforcement learning.",
 };
 
 const about: About = {
@@ -48,10 +42,6 @@ const about: About = {
   description: `Meet ${person.name}, ${person.role}`,
   avatar: {
     display: true,
-  },
-  calendar: {
-    display: false,
-    link: "https://cal.com",
   },
   intro: {
     display: true,
@@ -151,7 +141,6 @@ const about: About = {
         title: "Your main language or framework",
         description: <>What you use it for.</>,
         tags: [{ name: "Python", icon: "python" }],
-        images: [],
       },
     ],
   },
@@ -162,8 +151,8 @@ const work: Work = {
   label: "Projects",
   title: `Projects – ${person.name}`,
   description: `Open-source projects by ${person.name}`,
-  // Create new project pages by adding a .mdx file to src/app/work/projects
-  // All projects are listed on the /home and /work routes
+  // Each .mdx file in src/app/work/projects becomes a card on the home page
+  // and a page at /work/<file-name>/.
 };
 
 export { person, social, home, about, work };

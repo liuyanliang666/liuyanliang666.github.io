@@ -12,7 +12,7 @@ interface ProjectCardProps {
 
 /** The card opens the project page; the chip goes straight to the repository. */
 export function ProjectCard({ slug, title, summary, link }: ProjectCardProps) {
-  const onGitHub = Boolean(link && link.includes("github.com"));
+  const onGitHub = Boolean(link?.includes("github.com"));
 
   return (
     <article className="project-card">

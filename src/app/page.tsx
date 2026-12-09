@@ -44,6 +44,7 @@ export default function Home() {
     <div className="home">
       <script
         type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own content, with "<" escaped
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Sidebar sections={sections.map(({ id, label }) => ({ id, label }))} />

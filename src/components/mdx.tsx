@@ -54,7 +54,7 @@ function MdxLink({ href = "", children, ...props }: ComponentPropsWithoutRef<"a"
 }
 
 function MdxImage({ alt = "", ...props }: ComponentPropsWithoutRef<"img">) {
-  return <img alt={alt} loading="lazy" {...props} />;
+  return <img loading="lazy" {...props} alt={alt} />;
 }
 
 const components = {

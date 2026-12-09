@@ -1,13 +1,14 @@
 """Generate the site favicon: a tight, rounded crop of the signature logo.
 
-Run after replacing public/images/brand/signature.png to regenerate the icons:
+The source lives outside public/ so it isn't deployed. Run after replacing
+scripts/assets/signature.png to regenerate the icons:
 
     python3 scripts/make-favicon.py
 """
 
 from PIL import Image, ImageDraw
 
-SOURCE = "public/images/brand/signature.png"
+SOURCE = "scripts/assets/signature.png"
 # Ink bounding box within the source image, found by thresholding pixel
 # brightness — re-measure this if the source image changes.
 BBOX = (198, 307, 1055, 918)

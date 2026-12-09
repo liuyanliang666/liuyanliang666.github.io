@@ -43,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang={person.locale ?? "en"} className={newsreader.variable} suppressHydrationWarning>
       <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script defined above, no outside input */}
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>

@@ -1,67 +1,24 @@
-import { IconType } from "react-icons";
-
+import type { IconType } from "react-icons";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import {
-  HiArrowUpRight,
-  HiOutlineLink,
-  HiArrowTopRightOnSquare,
   HiEnvelope,
-  HiCalendarDays,
-  HiArrowRight,
-  HiOutlineEye,
-  HiOutlineEyeSlash,
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
-  HiOutlineRocketLaunch,
+  HiOutlineLink,
 } from "react-icons/hi2";
 
-import {
-  PiHouseDuotone,
-  PiUserCircleDuotone,
-  PiGridFourDuotone,
-  PiBookBookmarkDuotone,
-} from "react-icons/pi";
-
-import {
-  SiJavascript,
-  SiNextdotjs,
-  SiFigma,
-  SiSupabase,
-} from "react-icons/si";
-
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
-
+/**
+ * Icons that content.tsx can refer to by name: social links, publication
+ * links and skill tags. To use another, import it from react-icons and add it.
+ */
 export const iconLibrary: Record<string, IconType> = {
-  arrowUpRight: HiArrowUpRight,
-  arrowRight: HiArrowRight,
-  email: HiEnvelope,
-  globe: HiOutlineGlobeAsiaAustralia,
-  person: PiUserCircleDuotone,
-  grid: PiGridFourDuotone,
-  book: PiBookBookmarkDuotone,
-  openLink: HiOutlineLink,
-  calendar: HiCalendarDays,
-  home: PiHouseDuotone,
-  discord: FaDiscord,
-  eye: HiOutlineEye,
-  eyeOff: HiOutlineEyeSlash,
   github: FaGithub,
+  email: HiEnvelope,
   linkedin: FaLinkedin,
-  x: FaX,
-  twitter: FaXTwitter,
-  threads: FaThreads,
-  arrowUpRightFromSquare: HiArrowTopRightOnSquare,
+  x: FaXTwitter,
+  globe: HiOutlineGlobeAsiaAustralia,
   document: HiOutlineDocument,
-  rocket: HiOutlineRocketLaunch,
-  javascript: SiJavascript,
-  nextjs: SiNextdotjs,
-  supabase: SiSupabase,
-  figma: SiFigma,
-  facebook: FaFacebook,
-  pinterest: FaPinterest,
-  whatsapp: FaWhatsapp,
-  reddit: FaReddit,
-  telegram: FaTelegram,
-  instagram: FaInstagram,
+  openLink: HiOutlineLink,
 };
 
 export type IconLibrary = typeof iconLibrary;

@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const { title, summary, publishedAt, images, link } = post.metadata;
   const cover = images[0];
-  const onGitHub = Boolean(link && link.includes("github.com"));
+  const onGitHub = Boolean(link?.includes("github.com"));
   const hasOthers = projects.some((item) => item.slug !== slug);
 
   const jsonLd = {
@@ -62,6 +62,7 @@ export default async function ProjectPage({ params }: Props) {
       <main className="article-page">
         <script
           type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from our own content, with "<" escaped
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {/* A plain anchor, not next/link: a full load lets the browser land on

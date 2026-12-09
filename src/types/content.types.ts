@@ -1,20 +1,9 @@
-import { IconName } from "@/resources/icons";
-import { zones } from "tzdata";
-
-/**
- * IANA time zone string (e.g., 'Asia/Calcutta', 'Europe/Vienna').
- * See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
- */
-export type IANATimeZone = Extract<keyof typeof zones, string>; // Narrow to string keys for React usage
+import type { IconName } from "@/resources/icons";
 
 /**
  * Represents a person featured in the portfolio.
  */
 export type Person = {
-  /** First name of the person */
-  firstName: string;
-  /** Last name of the person */
-  lastName: string;
   /** The name you want to display, allows variations like nicknames */
   name: string;
   /** Role or job title */
@@ -27,10 +16,6 @@ export type Person = {
   email: string;
   /** Place shown to visitors, e.g. "Shanghai, China" */
   location: string;
-  /** IANA time zone, used by the header clock */
-  timeZone: IANATimeZone;
-  /** Languages spoken */
-  languages?: string[];
   /**
    * BCP 47 language tag for the HTML lang attribute (e.g., 'en', 'ja', 'zh-TW').
    * Defaults to 'en' if not set.
@@ -56,8 +41,6 @@ export type Social = Array<{
    * The link is not validated by code, make sure it's correct
    */
   link: string;
-  /** Whether this social link is essential and should be displayed on the about page */
-  essential?: boolean;
 }>;
 
 /**
@@ -92,20 +75,13 @@ export interface Home extends BasePageConfig {
 
 /**
  * About page configuration.
- * @description Configuration for the About page, including sections for table of contents, avatar, calendar, introduction, work experience, studies, and technical skills.
+ * @description Configuration for the About page, including avatar, introduction, education, experience, publications, awards and technical skills.
  */
 export interface About extends BasePageConfig {
   /** Avatar section configuration */
   avatar: {
     /** Whether to display the avatar */
     display: boolean;
-  };
-  /** Calendar section configuration */
-  calendar: {
-    /** Whether to display the calendar */
-    display: boolean;
-    /** Link to the calendar */
-    link: string;
   };
   /** Introduction section */
   intro: {
@@ -142,17 +118,6 @@ export interface About extends BasePageConfig {
       link?: string;
       /** Achievements at the company */
       achievements: React.ReactNode[];
-      /** Images related to the experience */
-      images?: Array<{
-        /** Image source path */
-        src: string;
-        /** Image alt text */
-        alt: string;
-        /** Image width ratio */
-        width: number;
-        /** Image height ratio */
-        height: number;
-      }>;
     }>;
   };
   /** Studies/education section */
@@ -238,17 +203,6 @@ export interface About extends BasePageConfig {
       tags?: Array<{
         name: string;
         icon?: string;
-      }>;
-      /** Images related to the skill */
-      images?: Array<{
-        /** Image source path */
-        src: string;
-        /** Image alt text */
-        alt: string;
-        /** Image width ratio */
-        width: number;
-        /** Image height ratio */
-        height: number;
       }>;
     }>;
   };
