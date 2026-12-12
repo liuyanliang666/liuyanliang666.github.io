@@ -556,6 +556,54 @@ h4 {
   box-shadow: 0 10px 26px var(--card-shadow);
 }
 
+/*
+ * On hover, a short beam of the accent colour runs clockwise round the card's
+ * border. It is a dash on an SVG outline of the border, so it bends round the
+ * corners with the border itself and moves at an even speed. The outline sits
+ * on the inner edge of the card's 1px border; at 2px wide it covers that
+ * border and one pixel inside it. Off hover the beam freezes and fades out.
+ */
+.project-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-beam rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  animation: project-beam 2.4s linear infinite paused;
+}
+
+.project-card:hover .project-beam {
+  opacity: 1;
+}
+
+.project-card:hover .project-beam rect {
+  animation-play-state: running;
+}
+
+/* pathLength="100" on each outline makes 100 one lap. */
+@keyframes project-beam {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Readers who ask for less motion keep just the lift and the tinted border. */
+@media (prefers-reduced-motion: reduce) {
+  .project-beam {
+    display: none;
+  }
+}
+
 .project-head {
   display: flex;
   align-items: center;
