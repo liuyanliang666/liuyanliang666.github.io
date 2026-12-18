@@ -1,45 +1,40 @@
-"""Generate the site favicon: a tight, rounded crop of the signature logo.
+"""Generate the site favicon and Apple touch icon from a cartoon book drawing.
+
+The drawing is the favicon of
+https://lance-lot.github.io/adaptive-chunking.github.io/ (static/images/favicon.png).
+That repository states no license or original source for it.
 
 The source lives outside public/ so it isn't deployed. Run after replacing
-scripts/assets/signature.png to regenerate the icons:
+scripts/assets/favicon-book.png to regenerate the icons:
 
     python3 scripts/make-favicon.py
 """
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
-SOURCE = "scripts/assets/signature.png"
-# Ink bounding box within the source image, found by thresholding pixel
-# brightness — re-measure this if the source image changes.
-BBOX = (198, 307, 1055, 918)
-PADDING = 1.22  # how much room around the ink, as a multiple of its longest side
-
-SIZE = 512
-RADIUS = int(SIZE * 0.22)
+SOURCE = "scripts/assets/favicon-book.png"
+PAGE_BG = (250, 249, 247, 255)  # --bg in src/resources/theme.css
 
 image = Image.open(SOURCE).convert("RGBA")
 
-left, top, right, bottom = BBOX
-cx, cy = (left + right) / 2, (top + bottom) / 2
-side = max(right - left, bottom - top) * PADDING
+# Trim to the drawing and centre it on a transparent square, so the book is as
+# large as the tab allows.
+art = image.crop(image.getchannel("A").getbbox())
+side = max(art.size)
+square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+square.alpha_composite(art, ((side - art.width) // 2, (side - art.height) // 2))
 
-crop_box = (
-    int(cx - side / 2),
-    int(cy - side / 2),
-    int(cx + side / 2),
-    int(cy + side / 2),
-)
-cropped = image.crop(crop_box).resize((SIZE, SIZE), Image.LANCZOS)
-
-mask = Image.new("L", (SIZE, SIZE), 0)
-ImageDraw.Draw(mask).rounded_rectangle([0, 0, SIZE - 1, SIZE - 1], radius=RADIUS, fill=255)
-
-rounded = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-rounded.paste(cropped, (0, 0), mask)
-
-rounded.save(
+square.resize((256, 256), Image.LANCZOS).save(
     "src/app/favicon.ico",
     sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
 )
-rounded.resize((180, 180), Image.LANCZOS).save("src/app/apple-icon.png")
+
+# iOS paints transparent pixels black on the home screen, so the touch icon
+# gets the page colour behind it and some room around the book. iOS rounds the
+# corners itself.
+SIZE, ART = 180, 140
+touch = Image.new("RGBA", (SIZE, SIZE), PAGE_BG)
+touch.alpha_composite(square.resize((ART, ART), Image.LANCZOS), ((SIZE - ART) // 2, (SIZE - ART) // 2))
+touch.convert("RGB").save("src/app/apple-icon.png")
+
 print("wrote src/app/favicon.ico and src/app/apple-icon.png")
