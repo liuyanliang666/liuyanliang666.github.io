@@ -48,21 +48,16 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Hi there 👋 — I'm Yanliang Liu, an undergraduate at the School of Computer Science and
-        Technology, East China Normal University. I work on embodied intelligence and reinforcement
-        learning. Imitation can only take a model as far as what it was shown, and nowhere is that
-        clearer than in the physical world: no dataset covers every surface a robot will touch or
-        every way a grasp can slip. A body has to learn from its own outcomes, and I think that's
-        where the next real progress will come from. Away from the desk I'm usually on a court or a pitch — football, basketball,
-        table tennis. Same appeal, really: you only get good by playing, losing, and adjusting.
+        I work on embodied intelligence and reinforcement learning. A robot can be shown how a task
+        goes right, but only its own mistakes teach it what to do when things go wrong. Away from
+        the desk, I'm usually on a court or a pitch.
       </>
     ),
     callout: {
-      title: "Open to collaborations:",
+      title: "Open to research collaborations:",
       content: (
         <>
-          I'm always interested in potential research collaborations. Feel free to reach out via{" "}
-          <EmailLink email={person.email}>email</EmailLink>.
+          feel free to <EmailLink email={person.email}>email me</EmailLink>.
         </>
       ),
     },
