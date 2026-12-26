@@ -124,8 +124,9 @@ const about: About = {
     display: true, // shows "Coming soon." until items has entries
     title: "Awards",
     items: [
-      // Newest first, e.g.:
-      // { title: <>Competition name: First Prize</>, year: "2026" },
+      // Newest first. Scholarships carry the academic year they were awarded for.
+      { title: "National Scholarship, Ministry of Education of China", year: "2025 - 2026" },
+      { title: "National Scholarship, Ministry of Education of China", year: "2024 - 2025" },
     ],
   },
   technical: {
